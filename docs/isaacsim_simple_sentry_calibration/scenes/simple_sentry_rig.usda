@@ -1,0 +1,142 @@
+#usda 1.0
+(
+    metersPerUnit = 0.001
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "SimpleSentry"
+    {
+        float xformOp:rotateZ = 229.61009
+        double3 xformOp:translate = (4598.947896836697, 3128.5232805216374, 20)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+        def Xform "base_link"
+        {
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cube "Body"
+            {
+                color3f[] primvars:displayColor = [(0.15, 0.32, 0.55)]
+                double size = 1
+                float3 xformOp:scale = (600, 600, 300)
+                double3 xformOp:translate = (0, 0, 150)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "FrontMarker"
+            {
+                color3f[] primvars:displayColor = [(0.9, 0.3, 0.05)]
+                double size = 1
+                float3 xformOp:scale = (30, 300, 120)
+                double3 xformOp:translate = (315, 0, 200)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Xform "yaw1_Link"
+            {
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Xform "mid360_link"
+                {
+                    matrix4d xformOp:transform:upright_fix = ( (1, 0, 0, 0), (0, -1, 0, 0), (0, 0, -1, 0), (0, 0, 650, 1) )
+                    double3 xformOp:translate = (0, 0, 650)
+                    uniform token[] xformOpOrder = ["xformOp:transform:upright_fix"]
+
+                    def Camera "TaiHeFresh_physical_range_1796824796855617102" (
+                        prepend apiSchemas = ["IsaacRtxLidarSensorAPI"]
+                    )
+                    {
+                        token cameraSensorType = "lidar"
+                        string sensorModelConfig = "TaiHeRotary"
+                        string sensorModelPluginName = "omni.sensors.nv.lidar.lidar_core.plugin"
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "pitch_Link"
+                {
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                    def Xform "camera_link"
+                    {
+                        matrix4d xformOp:transform = ( (0.04008566595929181, 0.999196246462829, 0.00002097697663434573, 0), (0.20572335076398388, -0.008273735111324888, 0.9785752133883758, 0), (0.9777888536561584, -0.039222523665843924, -0.20588965807494397, 0), (142.0219119901486, -5.696816538912224, 697.9776288129186, 1) )
+                        matrix4d xformOp:transform:upright_fix = ( (0.04008566595929181, -0.999196246462829, -0.00002097697663434573, 0), (0.20572335076398388, 0.008273735111324888, -0.9785752133883758, 0), (0.9777888536561584, 0.039222523665843924, 0.20588965807494397, 0), (142.0219119901486, 5.696816538912224, 602.0223711870814, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform:upright_fix"]
+
+                        def Xform "camera_optical_frame"
+                        {
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                            def Camera "Camera"
+                            {
+                                custom token cameraProjectionType (
+                                    allowedTokens = ["pinhole", "fisheyeOrthographic", "fisheyeEquidistant", "fisheyeEquisolid", "fisheyePolynomial", "fisheyeSpherical", "fisheyeKannalaBrandtK3", "fisheyeRadTanThinPrism", "omniDirectionalStereo"]
+                                )
+                                float2 clippingRange = (35, 100000)
+                                float focalLength = 6
+                                custom float fthetaCx
+                                custom float fthetaCy
+                                custom float fthetaHeight
+                                custom float fthetaMaxFov
+                                custom float fthetaPolyA
+                                custom float fthetaPolyB
+                                custom float fthetaPolyC
+                                custom float fthetaPolyD
+                                custom float fthetaPolyE
+                                custom float fthetaWidth
+                                float horizontalAperture = 7.85258
+                                float verticalAperture = 5.8894353
+                                quatd xformOp:orient = (0, 1, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                matrix4d xformOp:transform:upright_fix = ( (1, 0, 0, 0), (0, -1, 0, 0), (0, 0, -1, 0), (0, 0, 0, 1) )
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:transform:upright_fix"]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        def Camera "ThirdPersonCamera"
+        {
+            float2 clippingRange = (30, 100000)
+            float focalLength = 24
+            float horizontalAperture = 36
+            custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -15184.368458936799)
+            float verticalAperture = 24
+            matrix4d xformOp:transform = ( (0.658497972521032, -0.7525825005842789, -5.811323644522304e-17, 0), (0.4569184966866469, 0.39979657172724836, 0.7945993887618804, 0), (-0.5980015949571555, -0.5232420864661493, 0.6071340967029002, 0), (-4830.775908996585, -11605.45402900592, 9353.811088707198, 0.9999999999999999) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Xform "TaiHeCalibrationLighting"
+    {
+        def DomeLight "Environment"
+        {
+            color3f inputs:color = (1, 1, 1)
+            float inputs:exposure = 0
+            float inputs:intensity = 700
+            asset inputs:texture:file
+        }
+
+        def DistantLight "Key"
+        {
+            float inputs:angle = 0.53
+            color3f inputs:color = (1, 0.97, 0.92)
+            float inputs:exposure = 0
+            float inputs:intensity = 1500
+            float3 xformOp:rotateXYZ = (30, -25, -30)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+}
