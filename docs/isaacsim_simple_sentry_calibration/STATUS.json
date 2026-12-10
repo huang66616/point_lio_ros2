@@ -1,0 +1,23 @@
+{
+  "classification": "DEVELOPMENT_HANDOFF_PARTIAL_ACCEPTANCE",
+  "date": "2026-12-09",
+  "isaac_sim": "4.5.0",
+  "ros2": "Humble",
+  "rmw": "rmw_fastrtps_cpp",
+  "verified": [
+    "WASD_QE_kinematic_control",
+    "RGB_1440x1080",
+    "RTX_point_output",
+    "ROS2_subscriber_received_image_and_points",
+    "RViz_user_observed_overlay"
+  ],
+  "not_verified": [
+    "independent_extrinsic_estimation",
+    "pixel_accuracy",
+    "moving_time_sync",
+    "hardware_calibration",
+    "clean_machine_restore"
+  ],
+  "motion": "direct pose kinematic; not PhysX vehicle validation",
+  "lidar": "32-channel rotary engineering surrogate; not real Livox scan"
+}
