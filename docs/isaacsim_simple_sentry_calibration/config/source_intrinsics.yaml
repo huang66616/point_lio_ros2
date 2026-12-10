@@ -1,0 +1,33 @@
+schema: S-ROS-FUSION-01-V015-3-CAMERA-INTRINSICS-001
+source_class: SIMULATION_GROUND_TRUTH
+hardware_calibration_status: NOT_MEASURED
+model: ideal_pinhole
+distortion_model: plumb_bob
+width: 1440
+height: 1080
+frame_id: camera_optical_frame
+focal_length_mm: 0.37959498
+horizontal_aperture_mm: 0.4968
+vertical_aperture_mm: 0.3726
+fx: 1100.275297150387
+fy: 1100.275297150387
+cx: 720.0
+cy: 540.0
+d: [0.0, 0.0, 0.0, 0.0, 0.0]
+k:
+  - [1100.275297150387, 0.0, 720.0]
+  - [0.0, 1100.275297150387, 540.0]
+  - [0.0, 0.0, 1.0]
+r:
+  - [1.0, 0.0, 0.0]
+  - [0.0, 1.0, 0.0]
+  - [0.0, 0.0, 1.0]
+p:
+  - [1100.275297150387, 0.0, 720.0, 0.0]
+  - [0.0, 1100.275297150387, 540.0, 0.0]
+  - [0.0, 0.0, 1.0, 0.0]
+notes:
+  - Values were read from the live Isaac Sim CameraInfo stream.
+  - The simulator uses an ideal pinhole model with zero distortion.
+  - This is not a measured calibration of the physical camera or lens.
+  - Hardware model color variant and lens model remain pending evidence.
