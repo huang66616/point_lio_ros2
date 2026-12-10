@@ -1,0 +1,22 @@
+schema: S-ROS-FUSION-01-V015-3-LIDAR-CAMERA-EXTRINSICS-001
+source_class: SIMULATION_GROUND_TRUTH
+hardware_calibration_status: NOT_MEASURED
+frame_from: mid360_link
+frame_to: camera_optical_frame
+pose_context: authored_zero_yaw_zero_pitch
+translation_m: [-0.0000018116455819949806, -0.07621407592136742, -0.12921278844854012]
+quaternion_xyzw: [0.5599663068314122, 0.5379429005490077, 0.43654851135863715, -0.4544013294358492]
+matrix_column_vector_t_camera_from_lidar:
+  - [0.040085665959, 0.999196246462, 0.000020976976, -0.000001811646]
+  - [0.205723350764, -0.008273735112, 0.978575213388, -0.076214075921]
+  - [0.977788853657, -0.039222523666, -0.205889658075, -0.129212788449]
+  - [0.0, 0.0, 0.0, 1.0]
+source:
+  - "USD world transforms of mid360_link and camera_optical_frame"
+  - "Known articulation zero yaw and pitch"
+dynamics:
+  dynamic_due_to_pitch: true
+  runtime_method: "ROS 2 TF query at PointCloud2 header.stamp"
+notes:
+  - This is installation truth from the simulation/CAD composition.
+  - It is not an independently measured hardware lidar-camera calibration.
